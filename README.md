@@ -2,7 +2,7 @@
 
 # 题镜 · TiJing
 
-**On-device quiz copilot — screenshot → AI reads the question → matches *your own* question bank → floats the answer on top of the screen.**
+**On-device quiz copilot — screenshot → AI reads the question (screen OCR + vision model) → matches *your own* question bank → floats the answer on top of the screen.**
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
