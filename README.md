@@ -144,9 +144,9 @@ QUIZ_MODEL=gpt-4o-mini
 
 ## ❓ Why is there no built-in question bank?
 
-The bank in the author's private build is **company-internal training material** and cannot be redistributed. The open-source tree therefore ships an **empty** `question-bank.json` placeholder (`{"questions": []}`), and so does the released APK.
+By design: a question bank is **user content**. Everyone studies different material, and a bank isn't something a project can hand out on your behalf. So the open-source tree ships an **empty** `question-bank.json` placeholder (`{"questions": []}`), and so does the released APK.
 
-That costs you nothing: the app is designed to work against *your* bank.
+That costs you nothing: the app is built around *your* bank.
 
 - **Have a bank?** Import it from the web console (`题库管理 / Bank` → import JSON) or push it to `files/question-bank.json` on device.
 - **Don't have one?** Use **Capture mode** to harvest stems while you page through a quiz, then export and fill in answers.
