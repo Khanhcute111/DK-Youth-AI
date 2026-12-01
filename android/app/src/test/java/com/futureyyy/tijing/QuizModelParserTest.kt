@@ -73,6 +73,21 @@ class QuizModelParserTest {
 
     @Test
     @Test
+    fun allowsLocalQuestionBankModeWithoutAnOnlineApiKey() {
+        val config = QuizRuntimeConfig.fromJson(
+            """
+            {
+              "endpoint": "https://example.test/v1",
+              "model": "vision-model",
+              "answerSource": "question_bank"
+            }
+            """.trimIndent(),
+        )
+        assertEquals(QuizAnswerSource.QUESTION_BANK, config.answerSource)
+        assertEquals("", config.apiKey)
+    }
+
+    @Test
     fun parsesThanhNienVietNamTarget() {
         val config = QuizRuntimeConfig.fromJson(
             """
