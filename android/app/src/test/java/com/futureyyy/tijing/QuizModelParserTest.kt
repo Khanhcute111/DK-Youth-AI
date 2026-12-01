@@ -226,6 +226,32 @@ class QuizModelParserTest {
     }
 
     @Test
+    fun parsesOcrOnlyReadoutWithoutAnyAnswerOrClickableOptions() {
+        val result = QuizModelParser.parse(
+            """
+            {
+              "question_no": 1,
+              "question_type": "fill_blank",
+              "question": "Câu hỏi được OCR nhận diện\\nA. Phương án thứ nhất\\nB. Phương án thứ hai",
+              "options": [],
+              "answer_indices": [],
+              "confirm_box": null,
+              "next_box": null,
+              "confidence": 1.0,
+              "match_status": "ocr_only",
+              "match_label": "OCR Instant · chỉ đọc nội dung",
+              "answer_source": "ocr"
+            }
+            """.trimIndent(),
+        )
+        assertEquals("Câu hỏi được OCR nhận diện\\nA. Phương án thứ nhất\\nB. Phương án thứ hai", result.question)
+        assertTrue(result.options.isEmpty())
+        assertTrue(result.answerIndices.isEmpty())
+        assertEquals("ocr", result.answerSource)
+        assertEquals("ocr_only", result.matchStatus)
+    }
+
+    @Test
     fun parsesSingleQuestionWithNormalizedBox() {
         val result = QuizModelParser.parse(
             """
