@@ -521,7 +521,7 @@ class ScreenCaptureService : Service() {
                 // Try a fully on-device OCR + local-bank match first. Only a miss/failure
                 // falls through to the configured vision endpoint.
                 if (!skipLocalOcr && currentConfig.answerSource == QuizAnswerSource.QUESTION_BANK) {
-                    OnDeviceQuestionOcr.recognize(this@ScreenCaptureService, frame.dataUrl) { ocrResult ->
+                    OnDeviceQuestionOcr.recognize(frame.dataUrl) { ocrResult ->
                         if (destroyed || generation != runnerGeneration) {
                             callback(Result.failure(IllegalStateException("运行会话已停止")))
                             return@recognize
