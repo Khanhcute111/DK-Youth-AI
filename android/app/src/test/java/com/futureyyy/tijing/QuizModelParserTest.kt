@@ -72,7 +72,6 @@ class QuizModelParserTest {
     }
 
     @Test
-    @Test
     fun allowsLocalQuestionBankModeWithoutAnOnlineApiKey() {
         val config = QuizRuntimeConfig.fromJson(
             """
