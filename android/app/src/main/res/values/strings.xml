@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">题镜</string>
-    <string name="accessibility_service_label">题镜自动点击服务</string>
-    <string name="accessibility_service_description">用于在微信题目页执行答案选项和下一题点击。</string>
-    <string name="foreground_service_channel">题镜悬浮识题</string>
-    <string name="foreground_service_title">题镜正在运行</string>
-    <string name="foreground_service_text">屏幕识别与悬浮按钮已准备</string>
-    <string name="foreground_service_stop">停止</string>
+    <string name="app_name">DK Youth AI</string>
+    <string name="accessibility_service_label">DK Youth AI – Trợ lý học tập</string>
+    <string name="accessibility_service_description">Hỗ trợ đọc nội dung học tập trên màn hình và thao tác theo xác nhận của người dùng.</string>
+    <string name="foreground_service_channel">DK Youth AI – Nhận diện màn hình</string>
+    <string name="foreground_service_title">DK Youth AI đang hoạt động</string>
+    <string name="foreground_service_text">Trợ lý học tập và nhận diện màn hình đã sẵn sàng</string>
+    <string name="foreground_service_stop">Dừng</string>
 </resources>
