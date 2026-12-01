@@ -13,12 +13,12 @@
 - Accessibility Service có kiểm tra ứng dụng mục tiêu ở foreground.
 - Cửa sổ nổi và bộ điều phối phiên nhận diện.
 - Ngân hàng câu hỏi JSON lưu trong bộ nhớ riêng của ứng dụng, có nhập/xuất.
-- OCR local bằng ML Kit và đối chiếu ngân hàng câu hỏi trước khi cần gọi mạng.
-- Có thể chạy chế độ ngân hàng câu hỏi không cần API key; chỉ cần cấu hình key khi muốn AI trực tuyến xử lý câu chưa khớp.
+- OCR Instant bằng ML Kit chạy local, tự quét màn hình khoảng mỗi 0,9 giây và cập nhật khi nội dung câu hỏi thay đổi.
+- Chế độ OCR Instant chỉ hiển thị chữ nhận diện; không tự chọn đáp án, không tự bấm, không cần ngân hàng câu hỏi và không cần API key.
 - Kết nối mô hình tương thích OpenAI qua endpoint do người dùng cấu hình.
 - Đã khai báo mã ứng dụng Thanh niên Việt Nam Android: `com.vnpt.tnvn`.
 
-**Đã tích hợp trong source:** OCR tiếng Việt chạy local bằng ML Kit; khi đang dùng chế độ ngân hàng câu hỏi, app thử OCR và đối chiếu local trước. Nếu OCR lỗi hoặc ngân hàng không khớp, app mới chuyển ảnh sang endpoint AI do người dùng cấu hình.
+**Đã tích hợp trong source:** chế độ OCR Instant mặc định nhắm tới `com.vnpt.tnvn`, quét màn hình định kỳ khoảng 900 ms, so sánh nội dung OCR (bỏ qua chữ số thay đổi như đồng hồ đếm ngược) và cập nhật nội dung mới lên cửa sổ nổi. Chế độ này không gửi ảnh lên mạng và không thực hiện thao tác chọn đáp án.
 
 **Chưa được coi là hoàn tất:** bộ dữ liệu kiến thức Đoàn đã kiểm chứng, bản địa hóa toàn bộ giao diện, kiểm thử tương thích thực tế trên máy thật và phát hành APK production đã ký riêng. OCR đã được thêm vào source nhưng chưa có kết quả build/kiểm thử thiết bị xác nhận.
 
@@ -55,7 +55,7 @@ APK: `android/app/build/outputs/apk/prod/release/app-prod-release.apk`.
 ## AI và quyền riêng tư
 
 - Ngân hàng câu hỏi lưu cục bộ trong vùng dữ liệu riêng của ứng dụng.
-- OCR chạy trên thiết bị; chỉ khi không nhận diện/khớp được trong chế độ có AI online thì ảnh mới được gửi đến endpoint đã chọn.
+- OCR Instant chạy hoàn toàn trên thiết bị; không gửi ảnh/câu hỏi tới máy chủ.
 - API endpoint và API key do người dùng tự cấu hình; không commit khóa bí mật vào Git.
 - Khi dùng mô hình trực tuyến, ảnh/câu hỏi được gửi đến endpoint mà người dùng chọn. Không gửi dữ liệu nhạy cảm hoặc thông tin cá nhân nếu không cần thiết.
 - Người dùng cần tự kiểm tra nội dung giải thích và xác nhận mọi hành động trong ứng dụng gốc.
