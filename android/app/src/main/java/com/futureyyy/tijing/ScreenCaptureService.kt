@@ -81,7 +81,7 @@ class ScreenCaptureService : Service() {
                         instantOcrInFlight = false
                         if (destroyed || generation != instantOcrGeneration) return@recognize
                         val text = ocrResult.getOrNull().orEmpty().trim()
-                        val fingerprint = text.lowercase().replace(Regex("\\s+"), "")
+                        val fingerprint = text.lowercase().replace(Regex("\\d+"), "").replace(Regex("\\s+"), "")
                         if (text.isNotBlank() && fingerprint != lastInstantOcrText) {
                             lastInstantOcrText = fingerprint
                             overlayController?.showRecognitionStatus(
