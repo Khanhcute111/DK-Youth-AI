@@ -125,16 +125,20 @@ class OverlayController(
         }
         val letters = answers.joinToString("、") { option -> answerLabel(option.index) }
         val texts = answers.map { option -> option.text.trim() }.filter { text -> text.isNotEmpty() }
-        cardBody?.text = buildString {
-            append(if (result.answerText.isNullOrBlank()) "答案：" else "填空答案：")
-            append(letters.ifBlank { result.answerText?.takeIf { it.isNotBlank() } ?: "--" })
-            if (texts.isNotEmpty()) {
-                append("\n")
-                append(texts.joinToString("；"))
+        cardBody?.text = if (result.answerSource == "ocr") {
+            result.question
+        } else {
+            buildString {
+                append(if (result.answerText.isNullOrBlank()) "答案：" else "填空答案：")
+                append(letters.ifBlank { result.answerText?.takeIf { it.isNotBlank() } ?: "--" })
+                if (texts.isNotEmpty()) {
+                    append("\n")
+                    append(texts.joinToString("；"))
+                }
+                result.matchLabel?.let { append("\n匹配：").append(it) }
+                result.matchSource?.let { append("\n来源：").append(it) }
+                result.answerSource?.let { append("\n答案来源：").append(if (it == "question_bank") "题库" else "多模态视觉") }
             }
-            result.matchLabel?.let { append("\n匹配：").append(it) }
-            result.matchSource?.let { append("\n来源：").append(it) }
-            result.answerSource?.let { append("\n答案来源：").append(if (it == "question_bank") "题库" else "多模态视觉") }
         }
         cardStatus?.text = if (result.matchLabel != null) {
             result.matchLabel + " · 耗时 " + (latestSnapshot?.elapsedMs ?: 0L) + "ms"
@@ -157,6 +161,13 @@ class OverlayController(
         val questionNo = latestSnapshot?.questionNo ?: 1
         cardTitle?.text = if (matchLabel?.startsWith("OCR Instant") == true) "OCR Instant · nội dung câu hỏi" else "第 ${questionNo} 题 · 识别中"
         cardBody?.text = message
+        if (matchLabel?.startsWith("OCR Instant") == true) {
+            cardBody?.maxLines = 10
+            cardBody?.ellipsize = TextUtils.TruncateAt.END
+        } else {
+            cardBody?.maxLines = 3
+            cardBody?.ellipsize = TextUtils.TruncateAt.END
+        }
         cardStatus?.text = buildString {
             latestSnapshot?.let { snapshot ->
                 append("耗时 ").append(snapshot.elapsedMs).append("ms")
