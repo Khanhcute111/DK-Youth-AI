@@ -38,7 +38,7 @@ export function sanitizeSettings(input = {}) {
     questionBankPrompt: String(input.questionBankPrompt || DEFAULT_QUESTION_BANK_PROMPT).trim() || DEFAULT_QUESTION_BANK_PROMPT,
     answerSource,
     mode,
-    targetApp: ['auto', 'wechat', 'simulator'].includes(input.targetApp) ? input.targetApp : 'auto',
+    targetApp: ['auto', 'wechat', 'thanh_nien_viet_nam', 'simulator'].includes(input.targetApp) ? input.targetApp : 'auto',
     timeoutMs: Number.isFinite(timeout) ? Math.min(Math.max(timeout, 5000), 120000) : 30000,
     retryCount: Number.isFinite(retries) ? Math.min(Math.max(Math.round(retries), 0), 5) : 2,
     startQuestionNo: Number.isFinite(startQuestionNo)
