@@ -155,7 +155,7 @@ class OverlayController(
         showingError = false
         cardActions?.visibility = View.GONE
         val questionNo = latestSnapshot?.questionNo ?: 1
-        cardTitle?.text = "第 ${questionNo} 题 · 识别中"
+        cardTitle?.text = if (matchLabel?.startsWith("OCR Instant") == true) "OCR Instant · nội dung câu hỏi" else "第 ${questionNo} 题 · 识别中"
         cardBody?.text = message
         cardStatus?.text = buildString {
             latestSnapshot?.let { snapshot ->
