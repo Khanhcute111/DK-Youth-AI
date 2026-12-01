@@ -30,6 +30,7 @@ test('fills missing settings from safe defaults and keeps the prompt editable', 
   assert.equal(settings.endpoint, 'https://api.openai.com/v1');
   assert.equal(settings.prompt, DEFAULT_PROMPT);
   assert.equal(settings.mode, 'manual');
+  assert.equal(settings.answerSource, 'question_bank');
   assert.equal(settings.targetApp, 'auto');
   assert.match(settings.prompt, /\{QUESTION_NO\}/);
   assert.match(settings.prompt, /confirm_box/);
