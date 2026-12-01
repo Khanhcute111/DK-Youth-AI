@@ -54,6 +54,47 @@ class ScreenCaptureService : Service() {
     private var captureHeight = 0
     private var pendingCapture: PendingCapture? = null
     private var pendingSessionConfigJson: String? = null
+    private var instantOcrGeneration = 0L
+    private var instantOcrInFlight = false
+    private var lastInstantOcrText = ""
+    private val instantOcrPoll = object : Runnable {
+        override fun run() {
+            val generation = instantOcrGeneration
+            val config = runtimeConfig
+            val overlay = overlayController
+            if (destroyed || config?.answerSource != QuizAnswerSource.QUESTION_BANK || overlay == null) return
+            if (instantOcrInFlight) {
+                mainHandler.postDelayed(this, OCR_INSTANT_POLL_MS)
+                return
+            }
+            instantOcrInFlight = true
+            overlay.hideForCapture {
+                captureFreshFrame { frameResult ->
+                    overlay.restoreAfterCapture()
+                    val frame = frameResult.getOrNull()
+                    if (frame == null || destroyed || generation != instantOcrGeneration) {
+                        instantOcrInFlight = false
+                        if (!destroyed && generation == instantOcrGeneration) mainHandler.postDelayed(this, OCR_INSTANT_POLL_MS)
+                        return@captureFreshFrame
+                    }
+                    OnDeviceQuestionOcr.recognize(frame.dataUrl) { ocrResult ->
+                        instantOcrInFlight = false
+                        if (destroyed || generation != instantOcrGeneration) return@recognize
+                        val text = ocrResult.getOrNull().orEmpty().trim()
+                        val fingerprint = text.lowercase().replace(Regex("\\s+"), "")
+                        if (text.isNotBlank() && fingerprint != lastInstantOcrText) {
+                            lastInstantOcrText = fingerprint
+                            overlayController?.showRecognitionStatus(
+                                text.take(OCR_INSTANT_MAX_CHARS),
+                                "OCR Instant · xử lý trên thiết bị · không chọn đáp án",
+                            )
+                        }
+                        mainHandler.postDelayed(this, OCR_INSTANT_POLL_MS)
+                    }
+                }
+            }
+        }
+    }
 
     @Volatile
     private var latestFrame: String? = null
@@ -518,8 +559,37 @@ class ScreenCaptureService : Service() {
                     return
                 }
 
-                // Try a fully on-device OCR + local-bank match first. Only a miss/failure
-                // falls through to the configured vision endpoint.
+                // OCR-only mode: read visible text locally. Never call a remote model or tap answers.
+                if (currentConfig.answerSource == QuizAnswerSource.QUESTION_BANK) {
+                    OnDeviceQuestionOcr.recognize(frame.dataUrl) { ocrResult ->
+                        if (destroyed || generation != runnerGeneration) {
+                            callback(Result.failure(IllegalStateException("运行会话已停止")))
+                            return@recognize
+                        }
+                        val recognizedText = ocrResult.getOrNull().orEmpty().trim()
+                        if (recognizedText.isBlank()) {
+                            callback(Result.failure(IllegalStateException("OCR chưa đọc được chữ trên màn hình; hãy giữ câu hỏi rõ và đủ sáng")))
+                            return@recognize
+                        }
+                        val readout = JSONObject()
+                            .put("question_no", questionNo)
+                            .put("question_type", "fill_blank")
+                            .put("question", recognizedText)
+                            .put("options", org.json.JSONArray())
+                            .put("answer_indices", org.json.JSONArray())
+                            .put("confirm_box", JSONObject.NULL)
+                            .put("next_box", JSONObject.NULL)
+                            .put("confidence", 1.0)
+                            .put("match_status", "ocr_only")
+                            .put("match_label", "OCR Instant · chỉ đọc nội dung")
+                            .put("answer_source", "ocr")
+                            .toString()
+                        callback(Result.success(readout))
+                    }
+                    return
+                }
+
+                // Kept for legacy code compatibility; OCR-only configuration returns above.
                 if (!skipLocalOcr && currentConfig.answerSource == QuizAnswerSource.QUESTION_BANK) {
                     OnDeviceQuestionOcr.recognize(frame.dataUrl) { ocrResult ->
                         if (destroyed || generation != runnerGeneration) {
@@ -808,6 +878,13 @@ class ScreenCaptureService : Service() {
             coordinator = newCoordinator
             overlay.update(newCoordinator.snapshot())
         }
+        if (config.answerSource == QuizAnswerSource.QUESTION_BANK) {
+            instantOcrGeneration += 1
+            instantOcrInFlight = false
+            lastInstantOcrText = ""
+            mainHandler.removeCallbacks(instantOcrPoll)
+            mainHandler.post(instantOcrPoll)
+        }
         notifySessionState(true)
     }
 
@@ -976,6 +1053,10 @@ class ScreenCaptureService : Service() {
     }
 
     private fun teardownRunner() {
+        instantOcrGeneration += 1
+        instantOcrInFlight = false
+        mainHandler.removeCallbacks(instantOcrPoll)
+        lastInstantOcrText = ""
         val wasRunning = coordinator != null || sweep != null || runtimeConfig != null
         runnerGeneration += 1
         val currentCoordinator = coordinator
@@ -1017,6 +1098,9 @@ class ScreenCaptureService : Service() {
             terminalStopScheduled = true
             pendingSessionConfigJson = null
             runnerGeneration += 1
+            instantOcrGeneration += 1
+            instantOcrInFlight = false
+            mainHandler.removeCallbacks(instantOcrPoll)
             val terminalCoordinator = coordinator
             coordinator = null
             val terminalSweep = sweep
@@ -1143,6 +1227,8 @@ class ScreenCaptureService : Service() {
     override fun onBind(intent: Intent?) = null
 
     companion object {
+        private const val OCR_INSTANT_POLL_MS = 900L
+        private const val OCR_INSTANT_MAX_CHARS = 900
         private const val RUNNER_LOG_TAG = "TiJingRunner"
         const val ACTION_STOP = "com.futureyyy.tijing.action.STOP_CAPTURE"
         private const val CONFIRM_SETTLE_DELAY_MS = 240L
