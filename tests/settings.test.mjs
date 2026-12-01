@@ -40,6 +40,7 @@ test('normalizes automatic and fixed target preferences', () => {
   assert.equal(sanitizeSettings({ targetApp: 'auto' }).targetApp, 'auto');
   assert.equal(sanitizeSettings({ targetApp: 'simulator' }).targetApp, 'simulator');
   assert.equal(sanitizeSettings({ targetApp: 'wechat' }).targetApp, 'wechat');
+  assert.equal(sanitizeSettings({ targetApp: 'thanh_nien_viet_nam' }).targetApp, 'thanh_nien_viet_nam');
   assert.equal(sanitizeSettings({ targetApp: 'unknown' }).targetApp, 'auto');
 });
 
