@@ -405,8 +405,8 @@ function App() {
 
     if (isNativeAvailable()) {
       const apiKey = String(settingsRef.current.apiKey || '').trim();
-      if (!apiKey) {
-        setError('请先在模型设置中填写 API Key');
+      if (!apiKey && settingsRef.current.answerSource !== 'question_bank') {
+        setError('视觉 AI 模式请先在模型设置中填写 API Key');
         setPhase('error');
         setView('settings');
         return;
