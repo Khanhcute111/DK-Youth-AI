@@ -22,7 +22,7 @@ export function normalizeEndpoint(value = DEFAULT_ENDPOINT) {
 }
 
 export function sanitizeSettings(input = {}) {
-  const answerSource = input.answerSource === 'question_bank' ? 'question_bank' : 'vision';
+  const answerSource = input.answerSource === 'vision' ? 'vision' : 'question_bank';
   const requestedMode = ['auto', 'manual', 'capture'].includes(input.mode) ? input.mode : 'manual';
   const mode = requestedMode === 'capture'
     ? 'capture'
