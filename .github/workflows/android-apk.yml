@@ -46,13 +46,13 @@ jobs:
       - name: Install web dependencies
         run: npm ci
 
-      - name: Run web tests
-        run: npm test
-
       - name: Build web console assets
         run: |
           npm run build
           node scripts/sync-android-assets.mjs
+
+      - name: Run web tests
+        run: npm test
 
       - name: Run Android unit tests and build APK
         run: |
