@@ -16,7 +16,9 @@
 - Kết nối mô hình tương thích OpenAI qua endpoint do người dùng cấu hình.
 - Đã khai báo mã ứng dụng Thanh niên Việt Nam Android: `com.vnpt.tnvn`.
 
-**Chưa được coi là hoàn tất:** OCR offline ML Kit, bộ dữ liệu kiến thức Đoàn đã kiểm chứng, bản địa hóa toàn bộ giao diện, kiểm thử tương thích thực tế và phát hành APK production đã ký riêng.
+**Đã tích hợp trong source:** OCR tiếng Việt chạy local bằng ML Kit; khi đang dùng chế độ ngân hàng câu hỏi, app thử OCR và đối chiếu local trước. Nếu OCR lỗi hoặc ngân hàng không khớp, app mới chuyển ảnh sang endpoint AI do người dùng cấu hình.
+
+**Chưa được coi là hoàn tất:** bộ dữ liệu kiến thức Đoàn đã kiểm chứng, bản địa hóa toàn bộ giao diện, kiểm thử tương thích thực tế trên máy thật và phát hành APK production đã ký riêng. OCR đã được thêm vào source nhưng chưa có kết quả build/kiểm thử thiết bị xác nhận.
 
 ## Build APK bằng GitHub Actions
 
