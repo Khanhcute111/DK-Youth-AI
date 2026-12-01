@@ -72,6 +72,23 @@ class QuizModelParserTest {
     }
 
     @Test
+    @Test
+    fun parsesThanhNienVietNamTarget() {
+        val config = QuizRuntimeConfig.fromJson(
+            """
+            {
+              "endpoint": "https://example.test/v1",
+              "model": "vision-model",
+              "apiKey": "secret-key",
+              "targetApp": "thanh_nien_viet_nam"
+            }
+            """.trimIndent(),
+        )
+        assertEquals(QuizTargetApp.THANH_NIEN_VIET_NAM, config.targetApp)
+        assertEquals("com.vnpt.tnvn", config.targetApp.packageName)
+    }
+
+    @Test
     fun rejectsInvalidRuntimeConfigFields() {
         val base = """
             {
