@@ -87,7 +87,7 @@ const navItems = [
 ];
 
 const initialLogs = [
-  { time: '刚刚', tone: 'success', text: '题镜已就绪，等待启用。' },
+  { time: '刚刚', tone: 'success', text: 'DK Youth AI已就绪，等待启用。' },
   { time: '刚刚', tone: 'info', text: '运行桥接已就绪：截图 / 模型 / 点击 / 页面变化。' },
 ];
 
@@ -413,9 +413,9 @@ function App() {
       }
       const accepted = startFloatingSession({...sanitizeSettings(settingsRef.current), apiKey});
       if (!accepted) {
-        setError('题镜原生桥启动失败，请重试');
+        setError('DK Youth AI原生桥启动失败，请重试');
         setPhase('error');
-        addLog('题镜原生桥启动失败，请重试', 'warning');
+        addLog('DK Youth AI原生桥启动失败，请重试', 'warning');
         return;
       }
       setFloatingSessionPreparing(true);
@@ -762,7 +762,7 @@ function App() {
         <div className="brand-lockup">
           <div className="brand-mark"><ScanLine size={19} strokeWidth={2.5} /></div>
           <div>
-            <div className="brand-name">题镜</div>
+            <div className="brand-name">DK Youth AI</div>
             <div className="brand-caption">悬浮识题助手</div>
           </div>
           <button className="icon-button sidebar-close" onClick={() => setMobileNavOpen(false)} aria-label="关闭菜单"><X size={17} /></button>
@@ -1197,7 +1197,7 @@ function QuestionBankView({ notify }) {
   if (!available) {
     return (
       <div className="page-content">
-        <section className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> QUESTION BANK</div><h1>题库<span className="heading-slash">/</span><em>本地管理</em></h1><p>题库管理需要在本机安装的题镜 App 中使用。</p></div></section>
+        <section className="page-heading"><div><div className="eyebrow"><span className="eyebrow-line" /> QUESTION BANK</div><h1>题库<span className="heading-slash">/</span><em>本地管理</em></h1><p>题库管理需要在本机安装的DK Youth AI App 中使用。</p></div></section>
       </div>
     );
   }
