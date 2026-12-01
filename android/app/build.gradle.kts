@@ -32,7 +32,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.futureyyy.tijing"
+        applicationId = "vn.duykhanh.dkyouthai"
         minSdk = 26
         targetSdk = 35
         versionCode = 36
