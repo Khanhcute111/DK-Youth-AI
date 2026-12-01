@@ -100,7 +100,7 @@ data class QuizRuntimeConfig(
             val endpoint = requiredText(json, "endpoint")
             requireValidEndpoint(endpoint)
             val model = requiredText(json, "model")
-            val apiKey = requiredText(json, "apiKey")
+            val apiKey = optionalText(json, "apiKey", "").trim()
             val prompt = optionalText(json, "prompt", DEFAULT_PROMPT).trim().ifBlank { DEFAULT_PROMPT }
             val questionBankPrompt = optionalText(json, "questionBankPrompt", DEFAULT_QUESTION_BANK_PROMPT)
                 .trim()
@@ -109,6 +109,9 @@ data class QuizRuntimeConfig(
                 "question_bank" -> QuizAnswerSource.QUESTION_BANK
                 "vision" -> QuizAnswerSource.VISION
                 else -> throw IllegalArgumentException("answerSource 必须是 vision 或 question_bank")
+            }
+            require(answerSource == QuizAnswerSource.QUESTION_BANK || apiKey.isNotBlank()) {
+                "视觉 AI 模式需要配置 API Key；本地题库模式可以留空"
             }
             val mode = when (optionalText(json, "mode", "manual").trim().lowercase()) {
                 "auto" -> QuizMode.AUTO
