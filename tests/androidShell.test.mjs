@@ -303,9 +303,9 @@ test('APK embedded assets contain the current floating-session entry', () => {
   assert.match(bundle, /确认按钮点击失败/);
 });
 
-test('Android native shell uses the TiJing brand', () => {
+test('Android native shell uses the DK Youth AI brand and Vietnamese service labels', () => {
   assert.match(manifest, /android:label="@string\/app_name"/);
-  assert.match(strings, /<string name="app_name">题镜<\/string>/);
-  assert.match(strings, /<string name="accessibility_service_label">题镜自动点击服务<\/string>/);
-  assert.match(strings, /<string name="foreground_service_title">题镜正在运行<\/string>/);
+  assert.match(strings, /<string name="app_name">DK Youth AI<\/string>/);
+  assert.match(strings, /<string name="accessibility_service_label">DK Youth AI – Trợ lý học tập<\/string>/);
+  assert.match(strings, /<string name="foreground_service_title">DK Youth AI đang hoạt động<\/string>/);
 });
