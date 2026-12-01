@@ -445,7 +445,8 @@ class QuizAccessibilityService : AccessibilityService() {
         private const val LOG_TAG = "TiJingA11y"
         private const val DEFAULT_TARGET_PACKAGE = "com.tencent.mm"
         private const val SIMULATOR_TARGET_PACKAGE = "com.futureyyy.tijingsimulator"
-        private val KNOWN_QUIZ_TARGET_PACKAGES = setOf(DEFAULT_TARGET_PACKAGE, SIMULATOR_TARGET_PACKAGE)
+        private const val THANH_NIEN_TARGET_PACKAGE = "com.vnpt.tnvn"
+        private val KNOWN_QUIZ_TARGET_PACKAGES = setOf(DEFAULT_TARGET_PACKAGE, SIMULATOR_TARGET_PACKAGE, THANH_NIEN_TARGET_PACKAGE)
         private val NON_TARGET_PACKAGES = setOf(
             "android",
             "com.android.systemui",
