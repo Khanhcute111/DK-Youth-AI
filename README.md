@@ -13,6 +13,8 @@
 - Accessibility Service có kiểm tra ứng dụng mục tiêu ở foreground.
 - Cửa sổ nổi và bộ điều phối phiên nhận diện.
 - Ngân hàng câu hỏi JSON lưu trong bộ nhớ riêng của ứng dụng, có nhập/xuất.
+- OCR local bằng ML Kit và đối chiếu ngân hàng câu hỏi trước khi cần gọi mạng.
+- Có thể chạy chế độ ngân hàng câu hỏi không cần API key; chỉ cần cấu hình key khi muốn AI trực tuyến xử lý câu chưa khớp.
 - Kết nối mô hình tương thích OpenAI qua endpoint do người dùng cấu hình.
 - Đã khai báo mã ứng dụng Thanh niên Việt Nam Android: `com.vnpt.tnvn`.
 
@@ -53,6 +55,7 @@ APK: `android/app/build/outputs/apk/prod/release/app-prod-release.apk`.
 ## AI và quyền riêng tư
 
 - Ngân hàng câu hỏi lưu cục bộ trong vùng dữ liệu riêng của ứng dụng.
+- OCR chạy trên thiết bị; chỉ khi không nhận diện/khớp được trong chế độ có AI online thì ảnh mới được gửi đến endpoint đã chọn.
 - API endpoint và API key do người dùng tự cấu hình; không commit khóa bí mật vào Git.
 - Khi dùng mô hình trực tuyến, ảnh/câu hỏi được gửi đến endpoint mà người dùng chọn. Không gửi dữ liệu nhạy cảm hoặc thông tin cá nhân nếu không cần thiết.
 - Người dùng cần tự kiểm tra nội dung giải thích và xác nhận mọi hành động trong ứng dụng gốc.
