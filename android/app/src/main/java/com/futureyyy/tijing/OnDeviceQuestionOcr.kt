@@ -1,6 +1,5 @@
 package com.futureyyy.tijing
 
-import android.content.Context
 import android.graphics.BitmapFactory
 import android.util.Base64
 import com.google.mlkit.vision.common.InputImage
@@ -13,7 +12,6 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions
  */
 object OnDeviceQuestionOcr {
     fun recognize(
-        context: Context,
         dataUrl: String,
         callback: (Result<String>) -> Unit,
     ) {
