@@ -510,12 +510,39 @@ class ScreenCaptureService : Service() {
                 questionNo: Int,
                 cancelPrevious: Boolean,
                 callback: (Result<String>) -> Unit,
+                skipLocalOcr: Boolean = false,
             ) {
                 val currentConfig = runtimeConfig
                 if (destroyed || generation != runnerGeneration || currentConfig == null) {
                     mainHandler.post { callback(Result.failure(IllegalStateException("运行会话已停止"))) }
                     return
                 }
+
+                // Try a fully on-device OCR + local-bank match first. Only a miss/failure
+                // falls through to the configured vision endpoint.
+                if (!skipLocalOcr && currentConfig.answerSource == QuizAnswerSource.QUESTION_BANK) {
+                    OnDeviceQuestionOcr.recognize(this@ScreenCaptureService, frame.dataUrl) { ocrResult ->
+                        if (destroyed || generation != runnerGeneration) {
+                            callback(Result.failure(IllegalStateException("运行会话已停止")))
+                            return@recognize
+                        }
+                        val recognizedText = ocrResult.getOrNull().orEmpty()
+                        val bankIndex = questionBankRepository?.index
+                        val match = recognizedText.takeIf(String::isNotBlank)?.let { bankIndex?.match(it) }
+                        if (bankIndex != null && match != null &&
+                            (match.status == QuestionBankMatchStatus.EXACT ||
+                                match.status == QuestionBankMatchStatus.KEY_PHRASE)
+                        ) {
+                            debugRunnerGesture("local-ocr-bank-hit q=$questionNo status=${match.status}")
+                            callback(Result.success(bankIndex.toModelJson(match, recognizedText, questionNo)))
+                        } else {
+                            debugRunnerGesture("local-ocr-bank-miss q=$questionNo chars=${recognizedText.length}")
+                            request(frame, questionNo, cancelPrevious, callback, skipLocalOcr = true)
+                        }
+                    }
+                    return
+                }
+
                 val payload = JSONObject()
                     .put("endpoint", currentConfig.endpoint)
                     .put("model", currentConfig.model)
