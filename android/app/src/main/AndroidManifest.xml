@@ -8,6 +8,7 @@
 
     <queries>
         <package android:name="com.tencent.mm" />
+        <package android:name="com.vnpt.tnvn" />
         <package android:name="com.futureyyy.tijingsimulator" />
     </queries>
 
