@@ -543,6 +543,17 @@ class ScreenCaptureService : Service() {
                     return
                 }
 
+                if (currentConfig.answerSource == QuizAnswerSource.QUESTION_BANK &&
+                    currentConfig.apiKey.isBlank()
+                ) {
+                    mainHandler.post {
+                        callback(Result.failure(IllegalStateException(
+                            "本地题库未匹配到此题。配置 AI API Key 后，才能启用在线视觉识别兜底。"
+                        )))
+                    }
+                    return
+                }
+
                 val payload = JSONObject()
                     .put("endpoint", currentConfig.endpoint)
                     .put("model", currentConfig.model)
