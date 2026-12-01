@@ -24,6 +24,7 @@ enum class QuizTargetApp(
 ) {
     AUTO("auto", "", "当前题目页"),
     WECHAT("wechat", "com.tencent.mm", "微信题库"),
+    THANH_NIEN_VIET_NAM("thanh_nien_viet_nam", "com.vnpt.tnvn", "Thanh niên Việt Nam"),
     SIMULATOR("simulator", "com.futureyyy.tijingsimulator", "题库模拟器"),
     ;
 
@@ -32,7 +33,7 @@ enum class QuizTargetApp(
 
     companion object {
         fun fromId(value: String): QuizTargetApp = entries.firstOrNull { it.id == value }
-            ?: throw IllegalArgumentException("targetApp 必须是 auto、wechat 或 simulator")
+            ?: throw IllegalArgumentException("targetApp phải là auto, wechat, thanh_nien_viet_nam hoặc simulator")
     }
 }
 
